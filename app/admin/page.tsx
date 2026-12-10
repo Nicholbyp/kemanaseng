@@ -1,0 +1,6 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import Header from '@/components/Header';
+import { initialItems } from '@/lib/data';
+export default function Admin(){const [show,setShow]=useState(false);return <main><Header/><section className="wrap admin-wrap"><div className="admin-top"><div><p className="eyebrow">Private space</p><h1>Your collection.</h1><p className="muted">A small space to keep your memories.</p></div><Link className="primary add-button" href="/admin/new">＋ Add item</Link></div><div className="stats"><div><span>Total items</span><strong>{initialItems.length}</strong></div><div><span>Published</span><strong>{initialItems.filter(x=>x.published).length}</strong></div></div><div className="section-head"><h2>Recent items</h2><button className="text-button" onClick={()=>setShow(!show)}>{show?'Hide':'Show'} all</button></div><div className="admin-list">{initialItems.map(i=><div className="admin-row" key={i.slug}><img src={i.image} alt=""/><div><strong>{i.name}</strong><p>{i.category} · {i.nicholRating}/10 · {i.shilviaRating}/10</p></div><span className="status">{i.published?'Published':'Draft'}</span></div>)}</div><p className="admin-note">Login, database, photo storage, and publish actions will be connected with Supabase in the next stage.</p></section></main>}
