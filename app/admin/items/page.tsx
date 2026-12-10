@@ -469,11 +469,6 @@ export default function AdminItemsPage() {
     }
   }
 
-  async function handleLogout() {
-    await supabase.auth.signOut();
-    router.replace('/admin/login');
-  }
-
   const publishedCount = items.filter((item) => item.published).length;
   const draftCount = items.length - publishedCount;
 
