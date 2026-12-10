@@ -32,7 +32,7 @@ export function ThemeProvider({
 }) {
   const [theme, setTheme] = useState<Theme>('navy');
   const [language, setLanguageState] = useState<Language>('en');
-  const [ready, setReady] = useState(false);
+ 
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('ks-theme');
@@ -46,7 +46,6 @@ export function ThemeProvider({
       setLanguageState(savedLanguage);
     }
 
-    setReady(true);
   }, []);
 
   function toggle() {

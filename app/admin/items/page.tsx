@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import Header from '@/components/Header';

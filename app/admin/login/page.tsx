@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import Link from 'next/link';
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -74,9 +75,9 @@ export default function AdminLogin() {
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
 
-        <a href="/" className="admin-login-back">
-          Back to collection
-        </a>
+        <Link href="/" className="admin-login-back">
+  Back to collection
+</Link>
       </form>
     </main>
   );
