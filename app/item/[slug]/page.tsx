@@ -108,7 +108,7 @@ export default function Detail() {
   const fallbackImage =
     'https://images.unsplash.com/photo-1547592180-85f173990554?w=1000';
 
-  const mainImage = photos[0] || fallbackImage;
+ const galleryImages = photos.length > 0 ? photos : [fallbackImage];
 
   return (
     <main className="detail-page">
@@ -122,7 +122,7 @@ export default function Detail() {
         </Link>
 
         <div className="detail-content">
-          <DetailGallery image={mainImage} name={item.name} />
+          <DetailGallery images={galleryImages} name={item.name} />
 
           <div className="detail-heading">
             <p className="detail-category">{item.category}</p>

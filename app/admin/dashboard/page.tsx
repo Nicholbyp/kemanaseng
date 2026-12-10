@@ -10,10 +10,9 @@ import {
   Coffee,
   MapPin,
   LayoutGrid,
-  LogOut,
-  Sparkles,
-  House,
+  Plus,
 } from 'lucide-react';
+import Header from '@/components/Header';
 import { supabase } from '@/lib/supabase';
 
 type Counts = {
@@ -126,99 +125,60 @@ export default function AdminDashboard() {
 
   if (checking) {
     return (
-      <main className="loading-screen">
+      <main className="dashboard-loading">
         <Heart size={25} fill="#d9829e" color="#d9829e" />
         <p>Checking access...</p>
-
-        <style jsx>{`
-          .loading-screen {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: #faf8f8;
-            color: #17243c;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-          }
-          p {
-            margin: 0;
-            font-size: 13px;
-            color: #9297a1;
-          }
-        `}</style>
       </main>
     );
   }
 
   return (
-    <main className="dashboard">
-      <div className="container">
-        <header className="topbar">
-          <Link href="/" className="brand">
-            <span className="brand-icon">
-              <Heart size={23} fill="currentColor" />
-            </span>
-            <span>
-              <strong>kemanaseng?</strong>
-              <small>our little collection</small>
-            </span>
-          </Link>
+    <main className="admin-dashboard">
+      <section className="top-section admin-dashboard-top">
+        <Header onLogout={handleLogout} />
+      </section>
 
-          <span className="admin-label">ADMIN SPACE</span>
-        </header>
-
-        <section className="welcome">
-          <div className="welcome-content">
-            <span className="eyebrow">
-              <Sparkles size={13} />
-              KEMANASENG ADMIN
-            </span>
-
-            <h1>Welcome back, cupleking <span>♡</span></h1>
-
-            <p>
-              Manage your little collection of memories, places,
-              food, and drinks.
-            </p>
-          </div>
-
-          <Heart className="decor-heart" size={150} strokeWidth={0.8} />
+      <div className="dashboard-content">
+        <section className="dashboard-welcome">
+          <p className="dashboard-eyebrow">KEMANASENG ADMIN</p>
+          <h1>Welcome back, cupleking <span>♡</span></h1>
+          <p className="dashboard-description">
+            Manage your little collection of memories.
+          </p>
         </section>
 
-        <section className="collection-section">
-          <div className="section-heading">
+        <section className="dashboard-collection">
+          <div className="dashboard-section-heading">
             <div>
               <h2>Your Collection</h2>
               <p>A little overview of your items</p>
             </div>
 
-            <span className="collection-count">
+            <span className="dashboard-count">
               {counts.all} items
             </span>
           </div>
 
           {error && (
-            <p className="error-message">
+            <p className="dashboard-error">
               Failed to load statistics: {error}
             </p>
           )}
 
-          <div className="stats-grid">
+          <div className="dashboard-stats">
             {stats.map((stat) => {
               const Icon = stat.icon;
 
               return (
-                <article className="stat-card" key={stat.label}>
+                <article className="dashboard-stat-card" key={stat.label}>
                   <div
-                    className="stat-icon"
+                    className="dashboard-stat-icon"
                     style={{
                       color: stat.color,
                       background: stat.background,
                     }}
                   >
-                    <Icon size={20} />
+                    <Icon size={19} />
                   </div>
 
                   <div>
@@ -230,185 +190,87 @@ export default function AdminDashboard() {
             })}
           </div>
         </section>
-
-        <section className="note">
-          <Heart size={17} fill="#d9829e" color="#d9829e" />
-          <p>
-            Every little place and moment deserves a spot in this collection.
-          </p>
-        </section>
-
-        <footer>
-          Made with love ♡ kemanaseng?
-        </footer>
       </div>
 
-      <nav className="bottom-nav">
-        <Link href="/" className="nav-item">
-          <House size={20} />
-          <span>Home</span>
+      <nav className="dashboard-bottom-nav">
+        <Link href="/admin/items" className="dashboard-add-button">
+          <Plus size={18} />
+          <span>Add Collection</span>
         </Link>
-
-        <Link href="/admin/items" className="nav-item active">
-          <LayoutGrid size={20} />
-          <span>Collection</span>
-        </Link>
-
-        <button className="nav-item" onClick={handleLogout}>
-          <LogOut size={20} />
-          <span>Logout</span>
-        </button>
       </nav>
 
       <style jsx>{`
-        .dashboard {
+        .admin-dashboard {
           min-height: 100vh;
-          padding: 30px 24px 125px;
+          padding-bottom: 100px;
           background: #faf8f8;
           color: #17243c;
           font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        .container {
-          width: 100%;
-          max-width: 1060px;
+        .admin-dashboard-top {
+          padding-bottom: 0;
+        }
+
+        .dashboard-content {
+          width: min(100% - 40px, 1000px);
           margin: 0 auto;
+          padding: 55px 0 35px;
         }
 
-        .topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-          margin-bottom: 34px;
+        .dashboard-welcome {
+          margin-bottom: 42px;
         }
 
-        .brand {
-          display: inline-flex;
-          align-items: center;
-          gap: 11px;
-          color: #17243c;
-          text-decoration: none;
-        }
-
-        .brand-icon {
-          width: 43px;
-          height: 43px;
-          display: grid;
-          place-items: center;
-          border-radius: 14px;
-          background: #f7e9ee;
+        .dashboard-eyebrow {
+          margin: 0 0 10px;
           color: #d9829e;
-        }
-
-        .brand strong {
-          display: block;
-          font-size: 17px;
-          font-weight: 800;
-          letter-spacing: -0.5px;
-        }
-
-        .brand small {
-          display: block;
-          margin-top: 3px;
-          color: #9297a1;
-          font-size: 10px;
-        }
-
-        .admin-label {
-          padding: 8px 12px;
-          border-radius: 20px;
-          background: #f7e9ee;
-          color: #bd718c;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 1px;
-        }
-
-        .welcome {
-          position: relative;
-          overflow: hidden;
-          display: flex;
-          align-items: center;
-          min-height: 220px;
-          padding: 38px 42px;
-          border-radius: 25px;
-          background: linear-gradient(120deg, #17243c, #293c5a);
-          color: white;
-        }
-
-        .welcome-content {
-          position: relative;
-          z-index: 1;
-          max-width: 540px;
-        }
-
-        .eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          margin-bottom: 17px;
-          color: #f2b9cb;
           font-size: 10px;
           font-weight: 800;
-          letter-spacing: 1.8px;
+          letter-spacing: 1.7px;
         }
 
-        h1 {
-          margin: 0 0 12px;
-          font-size: clamp(25px, 4vw, 34px);
-          line-height: 1.25;
+        .dashboard-welcome h1 {
+          margin: 0;
+          color: #17243c;
+          font-size: clamp(25px, 4vw, 33px);
+          font-weight: 800;
           letter-spacing: -1px;
         }
 
-        h1 span {
-          color: #f2b9cb;
+        .dashboard-welcome h1 span {
+          color: #d9829e;
         }
 
-        .welcome-content > p {
-          max-width: 450px;
-          margin: 0;
-          color: #d9dfeb;
+        .dashboard-description {
+          margin: 10px 0 0;
+          color: #9297a1;
           font-size: 13px;
-          line-height: 1.8;
         }
 
-        .decor-heart {
-          position: absolute;
-          right: 55px;
-          bottom: -38px;
-          color: white;
-          opacity: 0.07;
-          transform: rotate(-12deg);
-        }
-
-        .collection-section {
-          margin-top: 37px;
-        }
-
-        .section-heading {
+        .dashboard-section-heading {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 15px;
-          margin-bottom: 17px;
+          margin-bottom: 18px;
         }
 
-        .section-heading h2 {
+        .dashboard-section-heading h2 {
           margin: 0;
+          color: #17243c;
           font-size: 19px;
           font-weight: 800;
-          letter-spacing: -0.5px;
         }
 
-        .section-heading p {
+        .dashboard-section-heading p {
           margin: 5px 0 0;
           color: #9297a1;
           font-size: 11px;
         }
 
-        .collection-count {
-          padding: 7px 11px;
+        .dashboard-count {
+          padding: 7px 12px;
           border-radius: 20px;
           background: #f7e9ee;
           color: #bd718c;
@@ -416,201 +278,187 @@ export default function AdminDashboard() {
           font-weight: 700;
         }
 
-        .stats-grid {
+        .dashboard-stats {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 15px;
         }
 
-        .stat-card {
+        .dashboard-stat-card {
           display: flex;
           align-items: center;
-          gap: 15px;
+          gap: 13px;
           min-width: 0;
-          padding: 20px;
-          border: 1px solid #f0e9ec;
-          border-radius: 18px;
-          background: white;
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .stat-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 8px 22px rgba(23, 36, 60, 0.05);
-        }
-
-        .stat-icon {
-          display: grid;
-          flex-shrink: 0;
-          width: 43px;
-          height: 43px;
-          place-items: center;
-          border-radius: 14px;
-        }
-
-        .stat-card p {
-          margin: 0 0 5px;
-          color: #9297a1;
-          font-size: 11px;
-        }
-
-        .stat-card strong {
-          font-size: 25px;
-          font-weight: 800;
-          letter-spacing: -1px;
-        }
-
-        .error-message {
-          margin: 0 0 14px;
-          color: #b42318;
-          font-size: 12px;
-        }
-
-        .note {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          margin-top: 28px;
-          padding: 17px 19px;
+          padding: 19px;
           border: 1px solid #f0e9ec;
           border-radius: 16px;
           background: white;
         }
 
-        .note p {
-          margin: 0;
-          color: #858b96;
-          font-size: 11px;
-          line-height: 1.7;
-        }
-
-        footer {
-          margin-top: 40px;
-          color: #b0aab0;
-          font-size: 10px;
-          text-align: center;
-        }
-
-        .bottom-nav {
-          position: fixed;
-          z-index: 50;
-          right: 0;
-          bottom: 0;
-          left: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
-          border-top: 1px solid #eee7ea;
-          background: rgba(255, 255, 255, 0.96);
-          backdrop-filter: blur(14px);
-          box-shadow: 0 -5px 24px rgba(23, 36, 60, 0.04);
-        }
-
-        .nav-item {
-          display: flex;
-          flex: 1;
-          max-width: 180px;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 5px;
-          padding: 7px 10px;
-          border: 0;
+        .dashboard-stat-icon {
+          display: grid;
+          flex-shrink: 0;
+          width: 42px;
+          height: 42px;
+          place-items: center;
           border-radius: 13px;
-          background: transparent;
+        }
+
+        .dashboard-stat-card p {
+          margin: 0 0 5px;
           color: #9297a1;
-          text-decoration: none;
-          font: inherit;
-          font-size: 10px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: 0.2s ease;
+          font-size: 11px;
         }
 
-        .nav-item:hover {
-          background: #faf3f5;
-          color: #bd718c;
-        }
-
-        .nav-item.active {
-          background: #f9edf1;
-          color: #c77793;
+        .dashboard-stat-card strong {
+          color: #17243c;
+          font-size: 24px;
           font-weight: 800;
         }
 
+        .dashboard-error {
+          margin: 0 0 15px;
+          color: #b42318;
+          font-size: 12px;
+        }
+
+        .dashboard-bottom-nav {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding: 13px 20px calc(13px + env(safe-area-inset-bottom));
+  background: linear-gradient(135deg, #17243c, #263b5d);
+  box-shadow: 0 -5px 20px rgba(23, 36, 60, 0.15);
+}
+
+       .dashboard-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 210px;
+  padding: 13px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: #344d73 !important;
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+:global(a.dashboard-add-button),
+:global(a.dashboard-add-button:link),
+:global(a.dashboard-add-button:visited),
+:global(a.dashboard-add-button:hover),
+:global(a.dashboard-add-button:active) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px;
+  min-width: 210px;
+  padding: 13px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: #344d73 !important;
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+:global(a.dashboard-add-button span) {
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+:global(a.dashboard-add-button svg) {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+:global(a.dashboard-add-button:hover) {
+  background: #49658e !important;
+  transform: translateY(-2px);
+}
+
+:global(a.dashboard-add-button:active) {
+  transform: translateY(0);
+}
+
+        .dashboard-loading {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          background: #faf8f8;
+          color: #17243c;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .dashboard-loading p {
+          margin: 0;
+          color: #9297a1;
+          font-size: 13px;
+        }
+
         @media (max-width: 760px) {
-          .stats-grid {
+          .dashboard-stats {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-
-          .welcome {
-            min-height: 205px;
-            padding: 30px;
-          }
-
-          .decor-heart {
-            right: 10px;
-            opacity: 0.05;
           }
         }
 
         @media (max-width: 480px) {
-          .dashboard {
-            padding: 20px 16px 120px;
+          .dashboard-content {
+            width: calc(100% - 32px);
+            padding-top: 38px;
           }
 
-          .topbar {
-            margin-bottom: 25px;
+          .dashboard-welcome {
+            margin-bottom: 32px;
           }
 
-          .brand strong {
-            font-size: 15px;
+          .dashboard-welcome h1 {
+            font-size: 25px;
           }
 
-          .welcome {
-            min-height: 190px;
-            padding: 25px 22px;
-            border-radius: 20px;
-          }
-
-          .welcome-content > p {
+          .dashboard-description {
             font-size: 11px;
           }
 
-          .collection-section {
-            margin-top: 30px;
+          .dashboard-stat-card {
+            gap: 10px;
+            padding: 14px 12px;
           }
 
-          .stat-card {
-            gap: 11px;
-            padding: 15px 13px;
-            border-radius: 15px;
+          .dashboard-stat-icon {
+            width: 36px;
+            height: 36px;
           }
 
-          .stat-icon {
-            width: 37px;
-            height: 37px;
-            border-radius: 12px;
-          }
-
-          .stat-card p {
+          .dashboard-stat-card p {
             font-size: 10px;
           }
 
-          .stat-card strong {
-            font-size: 22px;
-          }
-
-          .note {
-            padding: 14px;
-          }
-
-          .bottom-nav {
-            gap: 4px;
-            padding-right: 12px;
-            padding-left: 12px;
+          .dashboard-stat-card strong {
+            font-size: 21px;
           }
         }
       `}</style>

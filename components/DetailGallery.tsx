@@ -5,29 +5,29 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function DetailGallery({
-  image,
+  images,
   name,
 }: {
-  image: string;
+  images: string[];
   name: string;
 }) {
-  // Dua slide sementara untuk melihat cara kerja galeri.
-  // Nanti bisa diganti dengan daftar foto asli.
-  const images = [image, image];
-
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const totalImages = images.length;
 
   function previousImage() {
     setActiveIndex((current) =>
-      current === 0 ? images.length - 1 : current - 1
+      current === 0 ? totalImages - 1 : current - 1
     );
   }
 
   function nextImage() {
     setActiveIndex((current) =>
-      current === images.length - 1 ? 0 : current + 1
+      current === totalImages - 1 ? 0 : current + 1
     );
   }
+
+  if (totalImages === 0) return null;
 
   return (
     <div className="detail-gallery">
@@ -37,7 +37,7 @@ export default function DetailGallery({
         className="detail-image"
       />
 
-      {images.length > 1 && (
+      {totalImages > 1 && (
         <>
           <button
             type="button"
@@ -72,7 +72,7 @@ export default function DetailGallery({
           </div>
 
           <span className="gallery-counter">
-            {activeIndex + 1} / {images.length}
+            {activeIndex + 1} / {totalImages}
           </span>
         </>
       )}

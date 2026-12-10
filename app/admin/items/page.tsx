@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -12,7 +11,6 @@ import {
   Trash2,
   Loader2,
   Image as ImageIcon,
-  LogOut,
   X,
   Utensils,
   Coffee,
@@ -202,13 +200,13 @@ export default function AdminItemsPage() {
 
     setSelectedPhotos((prev) => [...prev, ...newPhotos]);
 
-    // Supaya file yang sama bisa dipilih kembali jika diperlukan.
     e.target.value = '';
   }
 
   function removeSelectedPhoto(index: number) {
     setSelectedPhotos((prev) => {
       const photo = prev[index];
+
       if (photo) URL.revokeObjectURL(photo.preview);
 
       return prev.filter((_, i) => i !== index);
@@ -238,7 +236,9 @@ export default function AdminItemsPage() {
 
       if (index === -1) return null;
 
-      return decodeURIComponent(url.pathname.slice(index + marker.length));
+      return decodeURIComponent(
+        url.pathname.slice(index + marker.length)
+      );
     } catch {
       return null;
     }
@@ -257,7 +257,9 @@ export default function AdminItemsPage() {
 
     for (let i = 0; i < selectedPhotos.length; i++) {
       const photo = selectedPhotos[i];
-      const extension = photo.file.name.split('.').pop()?.toLowerCase() || 'jpg';
+      const extension =
+        photo.file.name.split('.').pop()?.toLowerCase() || 'jpg';
+
       const filePath = `${itemId}/${Date.now()}-${i}.${extension}`;
 
       const { error: uploadError } = await supabase.storage
@@ -347,7 +349,10 @@ export default function AdminItemsPage() {
         .from('items')
         .select('id')
         .eq('slug', slug)
-        .neq('id', editingId || '00000000-0000-0000-0000-000000000000')
+        .neq(
+          'id',
+          editingId || '00000000-0000-0000-0000-000000000000'
+        )
         .maybeSingle();
 
       if (duplicateError) throw duplicateError;
@@ -390,21 +395,32 @@ export default function AdminItemsPage() {
           .single();
 
         if (error) throw error;
+
         itemId = data.id;
       }
 
-      if (!itemId) throw new Error('Item ID tidak ditemukan.');
+      if (!itemId) {
+        throw new Error('Item ID tidak ditemukan.');
+      }
 
       const deleteError = await deleteRemovedPhotos();
-      if (deleteError) throw new Error(deleteError);
+
+      if (deleteError) {
+        throw new Error(deleteError);
+      }
 
       const uploadError = await uploadPhotos(itemId);
+
       if (uploadError) {
         alert(
           `Item berhasil disimpan, tetapi ada foto yang gagal diunggah: ${uploadError}`
         );
       } else {
-        alert(editingId ? 'Item berhasil diperbarui!' : 'Item berhasil ditambahkan!');
+        alert(
+          editingId
+            ? 'Item berhasil diperbarui!'
+            : 'Item berhasil ditambahkan!'
+        );
       }
 
       closeForm();
@@ -412,6 +428,7 @@ export default function AdminItemsPage() {
     } catch (error) {
       const message =
         error instanceof Error ? error.message : 'Terjadi kesalahan.';
+
       alert(message);
     } finally {
       setSaving(false);
@@ -481,26 +498,9 @@ export default function AdminItemsPage() {
 
   return (
     <main className="admin-page">
-      {/* Header yang sama dengan website utama */}
       <Header />
 
       <div className="container">
-        <div className="admin-toolbar">
-          <div className="admin-caption">
-            <span className="admin-dot" />
-            ADMIN SPACE
-          </div>
-
-          <button
-            className="logout-button"
-            onClick={handleLogout}
-            title="Logout"
-            aria-label="Logout"
-          >
-            <LogOut size={17} />
-          </button>
-        </div>
-
         <section className="page-heading">
           <div>
             <p className="eyebrow">YOUR LITTLE COLLECTION</p>
@@ -516,17 +516,18 @@ export default function AdminItemsPage() {
             <span>Total Items</span>
             <strong>{items.length}</strong>
           </div>
+
           <div className="overview-card">
             <span>Published</span>
             <strong>{publishedCount}</strong>
           </div>
+
           <div className="overview-card">
             <span>Drafts</span>
             <strong>{draftCount}</strong>
           </div>
         </section>
 
-        {/* Form tambah dan edit */}
         {showForm && (
           <form className="form-card" onSubmit={handleSave}>
             <div className="form-heading">
@@ -546,12 +547,13 @@ export default function AdminItemsPage() {
               </button>
             </div>
 
-            {/* Upload foto */}
             <div className="photo-section">
               <div className="photo-section-heading">
                 <div>
                   <strong>Item Photos</strong>
-                  <small>Tambahkan beberapa foto sekaligus (maks. 5 MB/foto).</small>
+                  <small>
+                    Tambahkan beberapa foto sekaligus (maks. 5 MB/foto).
+                  </small>
                 </div>
 
                 <label className="upload-button">
@@ -566,11 +568,16 @@ export default function AdminItemsPage() {
                 </label>
               </div>
 
-              {(existingPhotos.length > 0 || selectedPhotos.length > 0) ? (
+              {existingPhotos.length > 0 ||
+              selectedPhotos.length > 0 ? (
                 <div className="photo-grid">
                   {existingPhotos.map((photo, index) => (
                     <div className="photo-preview" key={photo.id}>
-                      <img src={photo.image_url} alt={`Item photo ${index + 1}`} />
+                      <img
+                        src={photo.image_url}
+                        alt={`Item photo ${index + 1}`}
+                      />
+
                       <button
                         type="button"
                         onClick={() => removeExistingPhoto(photo)}
@@ -578,13 +585,20 @@ export default function AdminItemsPage() {
                       >
                         <X size={14} />
                       </button>
-                      {index === 0 && <span className="main-photo-label">Cover</span>}
+
+                      {index === 0 && (
+                        <span className="main-photo-label">Cover</span>
+                      )}
                     </div>
                   ))}
 
                   {selectedPhotos.map((photo, index) => (
                     <div className="photo-preview" key={photo.preview}>
-                      <img src={photo.preview} alt={`New photo ${index + 1}`} />
+                      <img
+                        src={photo.preview}
+                        alt={`New photo ${index + 1}`}
+                      />
+
                       <button
                         type="button"
                         onClick={() => removeSelectedPhoto(index)}
@@ -592,6 +606,7 @@ export default function AdminItemsPage() {
                       >
                         <X size={14} />
                       </button>
+
                       {existingPhotos.length === 0 && index === 0 && (
                         <span className="main-photo-label">Cover</span>
                       )}
@@ -603,6 +618,7 @@ export default function AdminItemsPage() {
                   <ImageIcon size={27} />
                   <strong>Upload item photos</strong>
                   <span>Klik untuk memilih foto dari perangkat</span>
+
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
@@ -621,7 +637,9 @@ export default function AdminItemsPage() {
                 <input
                   required
                   value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, name: e.target.value })
+                  }
                   placeholder="Contoh: Koyor Berburu"
                 />
               </div>
@@ -657,7 +675,9 @@ export default function AdminItemsPage() {
                 <textarea
                   rows={2}
                   value={form.notes}
-                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, notes: e.target.value })
+                  }
                   placeholder="Catatan tambahan..."
                 />
               </div>
@@ -666,7 +686,9 @@ export default function AdminItemsPage() {
                 <label>Price</label>
                 <input
                   value={form.price}
-                  onChange={(e) => setForm({ ...form, price: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, price: e.target.value })
+                  }
                   placeholder="Rp25.000"
                 />
               </div>
@@ -733,6 +755,7 @@ export default function AdminItemsPage() {
                   setForm({ ...form, published: e.target.checked })
                 }
               />
+
               <span>
                 <strong>Publish item</strong>
                 <small>Tampilkan item ini di homepage.</small>
@@ -748,25 +771,30 @@ export default function AdminItemsPage() {
                 Cancel
               </button>
 
-              <button type="submit" className="save-button" disabled={saving}>
+              <button
+                type="submit"
+                className="save-button"
+                disabled={saving}
+              >
                 {saving ? (
                   <Loader2 size={17} className="spin" />
                 ) : (
-                  <HeartIcon />
+                  <Plus size={16} />
                 )}
+
                 {saving ? 'Saving...' : 'Save Item'}
               </button>
             </div>
           </form>
         )}
 
-        {/* All Items */}
         <section className="items-section">
           <div className="items-heading">
             <div>
               <h2>All Items</h2>
               <p>Your collection in one place</p>
             </div>
+
             <span className="item-count">{items.length} items</span>
           </div>
 
@@ -794,8 +822,10 @@ export default function AdminItemsPage() {
               <div className="empty-icon">
                 <ImageIcon size={25} />
               </div>
+
               <h3>Belum ada item</h3>
               <p>Yuk, tambahkan cerita pertama ke koleksi kalian.</p>
+
               <button onClick={openAddForm} className="add-button">
                 <Plus size={17} />
                 Add New Item
@@ -818,14 +848,18 @@ export default function AdminItemsPage() {
 
                     <div className="item-details">
                       <h3>{item.name}</h3>
+
                       <p>
                         {item.category}
                         {item.price ? ` · ${item.price}` : ''}
                       </p>
+
                       <div className="item-badges">
                         <span
                           className={
-                            item.published ? 'status published' : 'status draft'
+                            item.published
+                              ? 'status published'
+                              : 'status draft'
                           }
                         >
                           {item.published ? (
@@ -838,6 +872,7 @@ export default function AdminItemsPage() {
                             </>
                           )}
                         </span>
+
                         <span className="slug">{item.slug}</span>
                       </div>
                     </div>
@@ -871,7 +906,6 @@ export default function AdminItemsPage() {
         <footer>Made with love ♡ kemanaseng?</footer>
       </div>
 
-      {/* Satu tombol fungsi di navbar bawah */}
       <nav className="bottom-nav">
         <button className="nav-add-button" onClick={openAddForm}>
           <Plus size={19} />
@@ -882,7 +916,7 @@ export default function AdminItemsPage() {
       <style jsx>{`
         .admin-page {
           min-height: 100vh;
-          padding: 15px 24px 110px;
+          padding: 0 24px 110px;
           background: #faf8f8;
           color: #17243c;
           font-family: 'Plus Jakarta Sans', sans-serif;
@@ -892,49 +926,6 @@ export default function AdminItemsPage() {
           width: 100%;
           max-width: 1060px;
           margin: 0 auto;
-        }
-
-        .admin-toolbar {
-          display: flex;
-          align-items: center;
-          justify-content: flex-end;
-          gap: 12px;
-          margin: 10px 0 25px;
-        }
-
-        .admin-caption {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          color: #bd718c;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 1.2px;
-        }
-
-        .admin-dot {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: #d9829e;
-        }
-
-        .logout-button {
-          display: grid;
-          width: 35px;
-          height: 35px;
-          place-items: center;
-          border: 1px solid #f0e9ec;
-          border-radius: 11px;
-          background: white;
-          color: #7d8490;
-          cursor: pointer;
-          transition: 0.2s;
-        }
-
-        .logout-button:hover {
-          background: #fff1f2;
-          color: #bd5967;
         }
 
         .page-heading {
@@ -1560,12 +1551,7 @@ export default function AdminItemsPage() {
 
         @media (max-width: 700px) {
           .admin-page {
-            padding: 10px 16px 100px;
-          }
-
-          .admin-toolbar {
-            margin-top: 7px;
-            margin-bottom: 21px;
+            padding: 0 16px 100px;
           }
 
           .overview {
@@ -1672,8 +1658,4 @@ export default function AdminItemsPage() {
       `}</style>
     </main>
   );
-}
-
-function HeartIcon() {
-  return <Plus size={16} />;
 }
